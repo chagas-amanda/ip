@@ -1,5 +1,7 @@
 #include <stdio.h>
-
+#include <stdlib.h>
+#include <string.h>
+// elementos unicos
 /*int main() {
     int m[10][10];
     int nl, nc;
@@ -31,9 +33,9 @@
     else printf("\n");
 
     return 0;
-}*/
+}
 
-/* turismo
+// turismo
 
 int main() {
     int d[6][6] = {
@@ -62,6 +64,7 @@ int main() {
 
     printf("%d\n", total);
     return 0;
+
     //sudoku
 
     #include <stdio.h>
@@ -71,7 +74,7 @@ int main() {
     int i, j,k, r, c;
     int conjunto[10];
 
-    /* Lê os 81 números da matriz 9x9
+    // Lê os 81 números da matriz 9x9
     for (i = 0; i < 9; i++) {
         for (j = 0; j < 9; j++) {
             if (scanf("%d", &matriz[i][j]) != 1) {
@@ -80,7 +83,7 @@ int main() {
         }
     }
 
-    /* 1. Verifica as linhas
+    //  Verif as linhas
     for (i = 0; i < 9; i++) {
         for (k = 1; k <= 9; k++) conjunto[k] = 0;
         for (j = 0; j < 9; j++) {
@@ -93,7 +96,7 @@ int main() {
         }
     }
 
-    /* 2. Verifica as colunas
+    // Verif as colunas
     for (j = 0; j < 9; j++) {
         for (k = 1; k <= 9; k++) conjunto[k] = 0;
         for (i = 0; i < 9; i++) {
@@ -106,7 +109,7 @@ int main() {
         }
     }
 
-    /* 3. Verifica os 9 blocos 3x3
+    //
     for (r = 0; r < 3; r++) {
         for (c = 0; c < 3; c++) {
             for (k = 1; k <= 9; k++) conjunto[k] = 0;
@@ -126,6 +129,7 @@ int main() {
     printf("valido\n");
     return 0;
 }
+
 // satélite
 int main() {
     int m[6][6];
@@ -151,7 +155,6 @@ int main() {
 }
 
 //União e intersecção de conjuntos
-#include <stdlib.h>
 
 int main(void) {
     int TA, TB;
@@ -287,8 +290,8 @@ int main(void) {
 
     return 0;
 }
-//diag secundaria
 
+//diag secundaria
 #include <stdlib.h>
 
 void imprimirDiagonalSecundaria(int **M, int n) {
@@ -332,7 +335,6 @@ int main() {
 
     return 0;
 }
-*/
 
 // radar termico
 #include <stdlib.h>
@@ -362,7 +364,7 @@ int main() {
     for (i = 1; i < m - 1; i++) {
         for (j = 1; j < n - 1; j++) {
             if (M[i][j] >= t && M[i - 1][j - 1] >= t && M[i - 1][j + 1] >= t &&
-                M[i + 1][j - 1] >= t && M[i + 1][j + 1] >= t) {
+            M[i + 1][j - 1] >= t && M[i + 1][j + 1] >= t) {
                 c++;
             }
         }
@@ -375,11 +377,11 @@ int main() {
         for (i = 1; i < m - 1; i++) {
             for (j = 1; j < n - 1; j++) {
                 if (M[i][j] >= t && M[i - 1][j - 1] >= t &&
-                    M[i - 1][j + 1] >= t && M[i + 1][j - 1] >= t &&
-                    M[i + 1][j + 1] >= t) {
+                M[i - 1][j + 1] >= t && M[i + 1][j - 1] >= t &&
+                M[i + 1][j + 1] >= t) {
                     printf("Centro do nucleo encontrado na posicao: (%d,%d)\n",
-                           i,
-                           j);
+                    i,
+                    j);
                 }
             }
         }
@@ -390,6 +392,167 @@ int main() {
     }
     free(M); // eu buguei no free, eh smp esse modelo? antes eu só fiz o free de
     // M
+
+    return 0;
+}
+
+// inversao de str (com aloc din)
+int inverte_string(char *str) {
+    int tamanho = strlen(str);
+    int inicio = 0;
+    int fim = tamanho - 1;
+    char temp;
+
+    while (inicio < fim) {
+        temp = str[inicio];
+        str[inicio] = str[fim];
+        str[fim] = temp;
+
+        inicio++;
+        fim--;
+    }
+
+    return tamanho;
+}
+
+void string_contraria(char *str) {
+    int inicio = 0;
+    int fim = strlen(str) - 1; // Último índice válido (desconsiderando o '\0')
+    char temp;
+
+    while (inicio < fim) {
+        // Troca os caracteres da ponta esquerda com a ponta direita
+        temp = str[inicio];
+        str[inicio] = str[fim];
+        str[fim] = temp;
+
+        inicio++;
+        fim--;
+    }
+}
+
+int main() {
+    int n;
+    char *str;
+    int t;
+    int i;
+
+    scanf("%d", &n);
+    getchar(); // Remove o '\n' deixado pelo scanf
+
+    for (i = 0; i < n; i++) {
+        char *str = malloc(500 * sizeof(char));
+
+        if (str == NULL) {
+            return 1;
+        }
+
+        fgets(str, 500, stdin);
+
+        if (str[strlen(str) - 1] == '\n') {
+            str[strlen(str) - 1] = '\0';
+        }
+
+        t = inverte_string(str);
+
+        printf("String invertida: %s (Tamanho: %d).\n", str, t);
+
+        free(str);
+    }
+
+    return 0;
+}
+// indices da matriz inferior
+
+#include <stdio.h>
+
+int main() {
+    int m, n;
+
+    // Lê as dimensões m (linhas) e n (colunas)
+    scanf("%d", &m);
+    scanf("%d", &n);
+
+    // Percorre as linhas de 1 até m
+    for (int i = 1; i <= m; i++) {
+        int primeiro = 1; // Controla se é o primeiro par impresso na linha
+
+        // Percorre as colunas de 1 até n
+        for (int j = 1; j <= n; j++) {
+            // Elementos abaixo da diagonal principal têm linha > coluna (i > j)
+            if (i > j) {
+                if (!primeiro) {
+                    printf("-"); // Imprime o hífen se não for o primeiro da
+linha
+                }
+                printf("(%d,%d)", i, j);
+                primeiro = 0; // Depois do primeiro, os próximos precisarão de
+hífen
+            }
+        }
+
+        // Se imprimiu algum par nesta linha, pula para a linha seguinte
+        if (!primeiro) {
+            printf("\n");
+        }
+    }
+
+    return 0;
+}
+    */
+// linhas e colunas nulas
+
+#include <stdio.h>
+
+int main() {
+    int m, n;
+    int a[505][505];
+    long long soma = 0;
+
+    // Lê as dimensões da matriz
+    scanf("%d %d", &m, &n);
+
+    // Leitura da matriz e cálculo da soma total de todos os elementos
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+            soma += a[i][j];
+        }
+    }
+
+    // 1. Verifica e imprime as linhas nulas
+    for (int i = 0; i < m; i++) {
+        int linha_nula = 1; // Assume que a linha é nula até provar o contrário
+        for (int j = 0; j < n; j++) {
+            if (a[i][j] != 0) {
+                linha_nula =
+                    0; // Achou um número diferente de zero, logo não é nula
+                break;
+            }
+        }
+        if (linha_nula) {
+            printf("LINHA %d\n",
+                   i + 1); // +1 porque os índices começam em 1[cite: 2]
+        }
+    }
+
+    // 2. Verifica e imprime as colunas nulas
+    for (int j = 0; j < n; j++) {
+        int coluna_nula = 1; // Assume que a coluna é nula
+        for (int i = 0; i < m; i++) {
+            if (a[i][j] != 0) {
+                coluna_nula = 0; // Achou um número diferente de zero
+                break;
+            }
+        }
+        if (coluna_nula) {
+            printf("COLUNA %d\n",
+                   j + 1); // +1 porque os índices começam em 1[cite: 2]
+        }
+    }
+
+    // 3. Imprime a soma total dos elementos
+    printf("SOMA: %lld\n", soma);
 
     return 0;
 }
